@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Munaza 💗</title>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Delius+Swash+Caps&family=Gamja+Flower&family=Dancing+Script:wght@400..700&display=swap" rel="stylesheet">
+
+<style>
+    #startBtn {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 100; /* on top of curtains */
+    font-size: 24px;
+    padding: 15px 30px;
+    cursor: pointer;
+    background: hotpink;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 0 10px pink;
+}
+
+/* … KEEP ALL YOUR ORIGINAL CSS … */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Delius Swash Caps', cursive;
+    background-color: white;
+    color: rgb(226, 25, 59);
+    text-align: center;
+    overflow-x: hidden;
+    transition: background-color 2s ease;
+}
+
+/* Curtain */
+.curtain-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; display: flex; z-index: 10; pointer-events: none; }
+.curtain { width: 50%; height: 100%; background: linear-gradient(to right, #8B0000, #b30000); transition: transform 2s ease-in-out; }
+.curtain.open.left { transform: translateX(-100%); }
+.curtain.open.right { transform: translateX(100%); }
+
+/* Flowers */
+.flowers { position: fixed; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.flower { position: absolute; font-size: 45px; opacity: 0.4; }
+
+/* Text */
+.heading, .para, .end-space { position: relative; z-index: 1; }
+.heading { font-size: 55px; padding: 50px 20px 0 20px; min-height: 120px; }
+.para { font-size: 28px; font-family: 'Gamja Flower', cursive; line-height: 1.6; max-width: 900px; margin: 50px auto; padding: 0 20px; }
+.end-space { height: 80px; background-color: rgb(82, 73, 73); font-family: 'Dancing Script', cursive; color: pink; font-size: 32px; display: flex; align-items: center; justify-content: center; }
+
+/* Glow */
+.glow { text-shadow: 0 0 10px pink, 0 0 20px hotpink, 0 0 40px deeppink; }
+
+/* Explosion flash */
+.flash { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: white; opacity: 0; pointer-events: none; z-index: 9; }
+.flash.active { animation: flashAnim 0.6s ease-out; }
+@keyframes flashAnim { 0% { opacity: 1; } 100% { opacity: 0; } }
+
+/* Confetti */
+#confettiCanvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+
+/* Button */
+/* Responsive */
+@media screen and (max-width: 768px) {
+    .heading { font-size: 40px; }
+    .para { font-size: 22px; }
+    .end-space { font-size: 24px; }
+    .flower { font-size: 30px; }
+}
+</style>
+</head>
+<body>
+
+<!-- START BUTTON -->
+<button id="startBtn">clickk!</button>
+
+<!-- Curtains -->
+<div class="curtain-container">
+    <div class="curtain left"></div>
+    <div class="curtain right"></div>
+</div>
+
+<!-- Flash -->
+<div class="flash" id="flash"></div>
+
+<!-- Audios -->
+<audio id="voice" src="voice.mp3"></audio>
+<audio id="explosion" src="explosion.mp3"></audio>
+<audio id="bgMusic" src="music.mp3" loop></audio>
+
+<!-- Confetti -->
+<canvas id="confettiCanvas"></canvas>
+
+<!-- Flowers -->
+<div class="flowers">
+    <span class="flower" style="top:5%; left:8%;">💐</span>
+    <span class="flower" style="top:20%; left:80%;">🌷</span>
+    <span class="flower" style="top:40%; left:65%;">🌼</span>
+    <span class="flower" style="top:60%; left:45%;">💐</span>
+    <span class="flower" style="top:80%; left:20%;">🌷</span>
+</div>
+
+<h1 class="heading">HAPPY BIRTHDAYYYYYY!!!! 💗💗🎂 HAPPY 16 YEAR OLD!! AWHH</h1>
+
+<p class="para">
+On 2010, Feb 13, a beautiful girl named Munaza was born. The name "Munaza" directly means pure or cleanliness, which makes sense hehehehe. I just wanna say that you are such a great friend even tho we have been friends for approximately 1 month only, I feel like we have been friends for a year. Do you know why? It’s simply because the quality was good. I felt comfort with you that I wouldn’t feel with another person even if we knew each other for a year. So yeah, thank youuu for being my lovely bestie :DD. I also wanna tell that I hope you do your best effort and try in your upcoming SSC exam. It’s a very critical point in your life and I hope you overcome it properly :DD. I believe in you hehehehe, I know you can do it :D. I really love it when we text and call and ragebaiting you 🙏😭. I also love it when we play Roblox even tho I do most work and you stay there looking at me 🥀. Meeting you was the best thing and I can’t be more thankful and grateful that that day I went to Roblox and played that game. Such a coincidence… almost as if it’s written on both of our destiny!! :D. Anyways, thank you so much for everything and I hope we see each other grow and still be good friends with each other in the future foreverrrrrrrrrrr :D! I hope you have a good birthday today heheh, take care of yourself, I LOVE YOUUUU 🌺
+</p>
+
+<div class="end-space">Made by Faizur!</div>
+
+<script>
+// Elements
+const voice = document.getElementById('voice');
+const explosion = document.getElementById('explosion');
+const bgMusic = document.getElementById('bgMusic');
+const heading = document.querySelector('.heading');
+const flash = document.getElementById('flash');
+const startBtn = document.getElementById('startBtn');
+
+// Typewriter
+const originalText = heading.innerHTML;
+heading.innerHTML = "";
+
+// Confetti
+const canvas = document.getElementById('confettiCanvas');
+const ctx = canvas.getContext('2d');
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+const confetti = [];
+function random(min,max){ return Math.random()*(max-min)+min; }
+for(let i=0;i<200;i++){
+    confetti.push({
+        x: random(0, canvas.width),
+        y: random(0, canvas.height),
+        r: random(3,6),
+        d: random(1,3),
+        color: `hsl(${random(0,360)},100%,50%)`,
+        tilt: random(-10,10),
+        tiltAngleIncrement: random(0.05,0.12),
+        tiltAngle: 0
+    });
+}
+
+function drawConfetti(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    confetti.forEach(c=>{
+        ctx.beginPath();
+        ctx.lineWidth = c.r;
+        ctx.strokeStyle = c.color;
+        ctx.moveTo(c.x+c.tilt+c.r/2,c.y);
+        ctx.lineTo(c.x+c.tilt,c.y+c.tilt+c.r/2);
+        ctx.stroke();
+
+        c.tiltAngle += c.tiltAngleIncrement;
+        c.y += (Math.cos(c.d)+3+c.r/2)/2;
+        c.tilt = Math.sin(c.tiltAngle)*15;
+
+        if(c.y > canvas.height){
+            c.x = random(0, canvas.width);
+            c.y = -10;
+        }
+    });
+    requestAnimationFrame(drawConfetti);
+}
+
+// Typewriter
+function typeWriter(text, i = 0) {
+    if (i < text.length) {
+        heading.innerHTML += text.charAt(i);
+        setTimeout(() => typeWriter(text, i + 1), 40);
+    }
+}
+
+// Animation sequence
+function startBirthday() {
+    startBtn.style.display = 'none'; // hide button
+    voice.play().then(() => {
+        voice.onended = () => {
+            explosion.play();
+            flash.classList.add('active');
+            setTimeout(()=> flash.classList.remove('active'),600);
+
+            const delay = Math.max(0,(explosion.duration-0.2)*1000);
+            setTimeout(()=>{
+                bgMusic.play();
+                document.body.style.backgroundColor = 'black';
+                document.querySelector('.curtain.left').classList.add('open');
+                document.querySelector('.curtain.right').classList.add('open');
+                heading.classList.add('glow');
+                typeWriter(originalText);
+                drawConfetti();
+            }, delay);
+        };
+    }).catch(e=>console.log("Audio blocked:", e));
+}
+
+// Start on button click
+startBtn.addEventListener('click', startBirthday);
+</script>
+
+</body>
+</html>
